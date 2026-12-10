@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Settings, Shield, User, Bell, Key, LogOut } from 'lucide-react';
+import { Shield, User, Key, LogOut } from 'lucide-react';
 import { useAuthStore } from '@/store/useAuthStore';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';

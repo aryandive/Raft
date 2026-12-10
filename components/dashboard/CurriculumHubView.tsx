@@ -16,12 +16,11 @@ import {
   Lock, 
   ArrowRight, 
   Clock, 
-  Compass, 
-  ShieldCheck,
+  Compass,
   AlertCircle
 } from 'lucide-react';
 import { CurriculumModuleMeta } from '@/content/curriculum/schema';
-import { TrackDefinition, CURRICULUM_TRACKS } from '@/lib/curriculum-tracks';
+import { CURRICULUM_TRACKS } from '@/lib/curriculum-tracks';
 
 interface CurriculumHubViewProps {
   modules: CurriculumModuleMeta[];

@@ -46,7 +46,7 @@ export default function GrowthMatrixPage() {
         const calculatedNodes = calculateTrajectory(events);
         setNodes(calculatedNodes);
 
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Error loading growth matrix data:", err);
         setError("Failed to load growth matrix data.");
       } finally {

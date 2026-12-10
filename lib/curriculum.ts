@@ -71,7 +71,7 @@ export async function getCurriculumModuleBySlug(slug: string): Promise<{ meta: C
       if (validatedMeta.slug === slug) {
         return { meta: validatedMeta, content };
       }
-    } catch (e) {
+    } catch {
       // Validation failed, skip
     }
   }

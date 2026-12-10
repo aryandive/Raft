@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Playfair_Display } from "next/font/google";
 import { Eye, EyeOff, Lock, Shield, Loader2, CalendarIcon, Search, AlertCircle, Activity, BookOpen, Wind, ChevronRight } from "lucide-react";
-import { format, formatDistanceToNow, isSameDay } from "date-fns";
+import { format, formatDistanceToNow } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 import { createClient } from "@/utils/supabase/client";
 import { getLocalMasterKey, encryptPayload, decryptPayload } from "@/utils/crypto";
@@ -23,7 +23,7 @@ interface VaultEventMetadata {
   sessionDuration?: number;
   activityName?: string;
   time?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 interface JournalEntry {
@@ -62,7 +62,7 @@ export default function VaultPage() {
   // Feed State
   const [feedEntries, setFeedEntries] = useState<JournalEntry[]>([]);
   const [isLoadingFeed, setIsLoadingFeed] = useState(true);
-  const [globalPulse, setGlobalPulse] = useState(1420);
+  const [globalPulse] = useState(1420);
   
   // Search & Calendar State
   const [searchQuery, setSearchQuery] = useState("");
@@ -80,6 +80,57 @@ export default function VaultPage() {
   const supabase = createClient();
 
   useEffect(() => {
+    const decryptEntries = async (entries: JournalEntry[], key: CryptoKey): Promise<JournalEntry[]> => {
+      return Promise.all(
+        entries.map(async (entry) => {
+          try {
+            const rawString = await decryptPayload(entry.encrypted_payload, entry.iv, key);
+            const parsed = JSON.parse(rawString);
+            return {
+              ...entry,
+              decrypted_title: parsed.title || "",
+              decrypted_content: parsed.content || "",
+              is_failed_decryption: false
+            };
+          } catch {
+            return {
+              ...entry,
+              decrypted_title: "⚠️ Decryption Failed",
+              decrypted_content: "Data might be tampered or master key is invalid.",
+              is_failed_decryption: true
+            };
+          }
+        })
+      );
+    };
+
+    const loadFeed = async (uid: string, key: CryptoKey) => {
+      setIsLoadingFeed(true);
+      try {
+        const { data, error } = await supabase
+          .from("journal_entries")
+          .select("*")
+          .eq("user_id", uid)
+          .order("created_at", { ascending: false })
+          .limit(200); // Increased limit to allow searching and calendar filtering locally
+          
+        if (error) {
+          if (error.message.includes("Could not find the 'event_type' column")) {
+             throw new Error("Missing 'event_type' in database. Please run the SQL migration in your Supabase dashboard and reload the schema cache.");
+          }
+          throw new Error(error.message);
+        }
+        
+        const decrypted = await decryptEntries(data || [], key);
+        setFeedEntries(decrypted);
+      } catch (err) {
+        console.error(err);
+        setErrorMsg(err instanceof Error ? err.message : "Failed to load feed.");
+      } finally {
+        setIsLoadingFeed(false);
+      }
+    };
+
     async function init() {
       try {
         const key = await getLocalMasterKey();
@@ -98,57 +149,6 @@ export default function VaultPage() {
     }
     init();
   }, [supabase]);
-
-  const decryptEntries = async (entries: JournalEntry[], key: CryptoKey): Promise<JournalEntry[]> => {
-    return Promise.all(
-      entries.map(async (entry) => {
-        try {
-          const rawString = await decryptPayload(entry.encrypted_payload, entry.iv, key);
-          const parsed = JSON.parse(rawString);
-          return {
-            ...entry,
-            decrypted_title: parsed.title || "",
-            decrypted_content: parsed.content || "",
-            is_failed_decryption: false
-          };
-        } catch (e) {
-          return {
-            ...entry,
-            decrypted_title: "⚠️ Decryption Failed",
-            decrypted_content: "Data might be tampered or master key is invalid.",
-            is_failed_decryption: true
-          };
-        }
-      })
-    );
-  };
-
-  const loadFeed = async (uid: string, key: CryptoKey) => {
-    setIsLoadingFeed(true);
-    try {
-      const { data, error } = await supabase
-        .from("journal_entries")
-        .select("*")
-        .eq("user_id", uid)
-        .order("created_at", { ascending: false })
-        .limit(200); // Increased limit to allow searching and calendar filtering locally
-        
-      if (error) {
-        if (error.message.includes("Could not find the 'event_type' column")) {
-           throw new Error("Missing 'event_type' in database. Please run the SQL migration in your Supabase dashboard and reload the schema cache.");
-        }
-        throw new Error(error.message);
-      }
-      
-      const decrypted = await decryptEntries(data || [], key);
-      setFeedEntries(decrypted);
-    } catch (err) {
-      console.error(err);
-      setErrorMsg(err instanceof Error ? err.message : "Failed to load feed.");
-    } finally {
-      setIsLoadingFeed(false);
-    }
-  };
 
   const handleSealQuickNote = async () => {
     if (!quickNote.trim() || !userId || !masterKey) return;
@@ -460,10 +460,10 @@ export default function VaultPage() {
                     Current State: Neutral
                   </div>
                   <button onClick={() => applySentenceStarter("My chest felt tight when ")} className="text-xs font-medium bg-soft-indigo/10 hover:bg-soft-indigo/20 text-soft-indigo px-3 py-1.5 rounded-full transition-colors border border-soft-indigo/20">
-                    "My chest felt tight when..."
+                    &quot;My chest felt tight when...&quot;
                   </button>
                   <button onClick={() => applySentenceStarter("What triggered this was ")} className="text-xs font-medium bg-soft-indigo/10 hover:bg-soft-indigo/20 text-soft-indigo px-3 py-1.5 rounded-full transition-colors border border-soft-indigo/20">
-                    "What triggered this was..."
+                    &quot;What triggered this was...&quot;
                   </button>
                 </div>
                 

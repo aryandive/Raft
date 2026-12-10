@@ -3,7 +3,7 @@ import { getCurriculumModuleBySlug } from '@/lib/curriculum';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
-import { ArrowLeft, Brain, Compass, Clock, BookOpen } from 'lucide-react';
+import { ArrowLeft, Brain, Compass, Clock } from 'lucide-react';
 
 // Import all interactive components that can be used inside MDX
 import { BoxBreathing } from '@/components/dashboard/BoxBreathing';
@@ -22,11 +22,11 @@ const components = {
   PhysiologicalSighTool,
   VaultReflection,
   DualTaskProtocol,
-  h1: (props: any) => <h1 className="text-3xl md:text-4xl font-serif text-[#faf9f6] mt-4 mb-6" {...props} />,
-  h2: (props: any) => <h2 className="text-2xl font-serif text-[#faf9f6] mt-6 mb-4" {...props} />,
-  h3: (props: any) => <h3 className="text-lg font-semibold text-[#818cf8] mt-2 mb-6 tracking-wide uppercase border-b border-white/10 pb-4 inline-block" {...props} />,
-  p: (props: any) => <p className="text-base text-slate-300 leading-relaxed mb-6 font-light" {...props} />,
-  strong: (props: any) => <strong className="font-semibold text-slate-100" {...props} />,
+  h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h1 className="text-3xl md:text-4xl font-serif text-[#faf9f6] mt-4 mb-6" {...props} />,
+  h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h2 className="text-2xl font-serif text-[#faf9f6] mt-6 mb-4" {...props} />,
+  h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h3 className="text-lg font-semibold text-[#818cf8] mt-2 mb-6 tracking-wide uppercase border-b border-white/10 pb-4 inline-block" {...props} />,
+  p: (props: React.HTMLAttributes<HTMLParagraphElement>) => <p className="text-base text-slate-300 leading-relaxed mb-6 font-light" {...props} />,
+  strong: (props: React.HTMLAttributes<HTMLElement>) => <strong className="font-semibold text-slate-100" {...props} />,
 };
 
 interface PageProps {
