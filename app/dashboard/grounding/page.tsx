@@ -177,15 +177,17 @@ export default function GroundingPage() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
             <a 
-              href="#" 
-              onClick={(e) => e.preventDefault()}
+              href="https://findahelpline.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
               className="px-8 py-3 rounded-full border border-white/10 text-[#faf9f6]/60 hover:text-[#faf9f6] hover:bg-white/10 hover:border-white/20 transition-all text-sm font-medium tracking-wide"
             >
               International Hotlines
             </a>
             <a 
-              href="#" 
-              onClick={(e) => e.preventDefault()}
+              href="https://www.crisistextline.org/" 
+              target="_blank" 
+              rel="noopener noreferrer"
               className="px-8 py-3 rounded-full border border-white/10 text-[#faf9f6]/60 hover:text-[#faf9f6] hover:bg-white/10 hover:border-white/20 transition-all text-sm font-medium tracking-wide"
             >
               Text Crisis Line

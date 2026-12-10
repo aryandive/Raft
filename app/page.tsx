@@ -95,6 +95,25 @@ export default function RaftLandingPage() {
         h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
         p, span, button, a { font-family: 'Inter', sans-serif; }
       `}} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Raft",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Web",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "A secure, private sanctuary offering interactive grounding tools, guided journaling, and patterns of resilience to manage modern stress."
+          })
+        }}
+      />
+
 
       {/* SECTION 1: Enhanced Navbar */}
       <nav
@@ -181,7 +200,7 @@ export default function RaftLandingPage() {
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 font-serif">
               Your mental <br />
-              <span className="italic font-normal">health matters.</span>
+              <span className="italic font-normal">resilience matters.</span>
             </h1>
 
             <p
@@ -602,22 +621,22 @@ export default function RaftLandingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
               <div className="p-6 rounded-2xl bg-slate-800/40 backdrop-blur-md border border-slate-700">
                 <Shield size={20} className="text-[#81b29a] mb-3" />
-                <h4 className="font-semibold mb-2">Client-Side Encryption</h4>
+                <h3 className="font-semibold mb-2">Client-Side Encryption</h3>
                 <p className="text-sm text-slate-400">Military-grade AES-256 encryption happens on your device.</p>
               </div>
               <div className="p-6 rounded-2xl bg-slate-800/40 backdrop-blur-md border border-slate-700">
                 <Database size={20} className="text-[#c4a97f] mb-3" />
-                <h4 className="font-semibold mb-2">Zero-Knowledge</h4>
+                <h3 className="font-semibold mb-2">Zero-Knowledge</h3>
                 <p className="text-sm text-slate-400">We do not hold the keys to your data. We literally cannot read it.</p>
               </div>
               <div className="p-6 rounded-2xl bg-slate-800/40 backdrop-blur-md border border-slate-700">
                 <CloudOff size={20} className="text-[#e07a5f] mb-3" />
-                <h4 className="font-semibold mb-2">Local-Only Mode</h4>
+                <h3 className="font-semibold mb-2">Local-Only Mode</h3>
                 <p className="text-sm text-slate-400">Use Raft completely offline. Data never leaves your hardware.</p>
               </div>
               <div className="p-6 rounded-2xl bg-slate-800/40 backdrop-blur-md border border-slate-700">
                 <RefreshCw size={20} className="text-[#818cf8] mb-3" />
-                <h4 className="font-semibold mb-2">Secure Sync</h4>
+                <h3 className="font-semibold mb-2">Secure Sync</h3>
                 <p className="text-sm text-slate-400">Seamless, end-to-end encrypted syncing across your personal devices.</p>
               </div>
             </div>
