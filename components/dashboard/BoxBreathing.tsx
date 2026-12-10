@@ -1,5 +1,6 @@
+"use client";
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
 export function BoxBreathing() {
   const [isActive, setIsActive] = useState(false);
@@ -28,7 +29,7 @@ export function BoxBreathing() {
   const { text, count } = getPhase();
 
   // Framer motion variants to handle CSS hardware accelerated transforms without CLS
-  const circleVariants = {
+  const circleVariants: Variants = {
     active: {
       scale: [1, 1.5, 1.5, 1, 1],
       opacity: [1, 1, 0.4, 1, 1, 1, 0.4, 1],
